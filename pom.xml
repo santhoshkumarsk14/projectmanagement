@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.construction</groupId>
+    <artifactId>erp-root</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <!-- NOTE: <modules> section deliberately removed.
+         Maven 3.9+ auto-detects multi-module structures and triggers reactor builds
+         even when running from the backend/ subdirectory. This caused spring-boot:run
+         to also execute against this aggregator POM (which has no main class), killing
+         the backend immediately after startup (LifecyclePhaseNotFoundException).
+         Run backend directly: cd backend && mvn spring-boot:run -->
+
+    <description>Construction ERP System - Root Aggregator</description>
+
+</project>

@@ -1,0 +1,273 @@
+package com.construction.erp.inventory.dto;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import com.construction.erp.inventory.enums.InventoryStatus;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+import java.util.UUID;
+
+public class InventoryRequest {
+
+    @NotBlank(message = "Item name is required")
+    private String itemName;
+
+    private String itemCode;
+    private String description;
+
+    @NotBlank(message = "Category is required")
+    private String category;
+
+    @NotBlank(message = "Unit is required")
+    private String unit;
+
+    @NotNull(message = "Quantity is required")
+    private BigDecimal quantity;
+
+    @NotNull(message = "Minimum stock level is required")
+    private BigDecimal minStockLevel;
+
+    private BigDecimal unitPrice;
+    @JdbcTypeCode(SqlTypes.CHAR)
+    private UUID projectId;
+    private String location;
+    private String supplier;
+    private InventoryStatus status;
+    private String qrCode;
+    private String rfidTag;
+
+    public InventoryRequest() {
+    }
+
+    public InventoryRequest(String itemName, String itemCode, String description, String category, String unit,
+            BigDecimal quantity, BigDecimal minStockLevel, BigDecimal unitPrice, UUID projectId,
+            String location, String supplier, InventoryStatus status, String qrCode, String rfidTag) {
+        this.itemName = itemName;
+        this.itemCode = itemCode;
+        this.description = description;
+        this.category = category;
+        this.unit = unit;
+        this.quantity = quantity;
+        this.minStockLevel = minStockLevel;
+        this.unitPrice = unitPrice;
+        this.projectId = projectId;
+        this.location = location;
+        this.supplier = supplier;
+        this.status = status;
+        this.qrCode = qrCode;
+        this.rfidTag = rfidTag;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    // Getters and Setters
+    public String getItemName() {
+        return itemName;
+    }
+
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
+    }
+
+    public String getItemCode() {
+        return itemCode;
+    }
+
+    public void setItemCode(String itemCode) {
+        this.itemCode = itemCode;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getUnit() {
+        return unit;
+    }
+
+    public void setUnit(String unit) {
+        this.unit = unit;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
+    }
+
+    public BigDecimal getMinStockLevel() {
+        return minStockLevel;
+    }
+
+    public void setMinStockLevel(BigDecimal minStockLevel) {
+        this.minStockLevel = minStockLevel;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
+    }
+
+    public UUID getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(UUID projectId) {
+        this.projectId = projectId;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public InventoryStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(InventoryStatus status) {
+        this.status = status;
+    }
+
+    public String getQrCode() {
+        return qrCode;
+    }
+
+    public void setQrCode(String qrCode) {
+        this.qrCode = qrCode;
+    }
+
+    public String getRfidTag() {
+        return rfidTag;
+    }
+
+    public void setRfidTag(String rfidTag) {
+        this.rfidTag = rfidTag;
+    }
+
+    public static class Builder {
+        private String itemName;
+        private String itemCode;
+        private String description;
+        private String category;
+        private String unit;
+        private BigDecimal quantity;
+        private BigDecimal minStockLevel;
+        private BigDecimal unitPrice;
+        @JdbcTypeCode(SqlTypes.CHAR)
+        private UUID projectId;
+        private String location;
+        private String supplier;
+        private InventoryStatus status;
+        private String qrCode;
+        private String rfidTag;
+
+        public Builder itemName(String itemName) {
+            this.itemName = itemName;
+            return this;
+        }
+
+        public Builder itemCode(String itemCode) {
+            this.itemCode = itemCode;
+            return this;
+        }
+
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+
+        public Builder category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        public Builder unit(String unit) {
+            this.unit = unit;
+            return this;
+        }
+
+        public Builder quantity(BigDecimal quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        public Builder minStockLevel(BigDecimal minStockLevel) {
+            this.minStockLevel = minStockLevel;
+            return this;
+        }
+
+        public Builder unitPrice(BigDecimal unitPrice) {
+            this.unitPrice = unitPrice;
+            return this;
+        }
+
+        public Builder projectId(UUID projectId) {
+            this.projectId = projectId;
+            return this;
+        }
+
+        public Builder location(String location) {
+            this.location = location;
+            return this;
+        }
+
+        public Builder supplier(String supplier) {
+            this.supplier = supplier;
+            return this;
+        }
+
+        public Builder status(InventoryStatus status) {
+            this.status = status;
+            return this;
+        }
+
+        public Builder qrCode(String qrCode) {
+            this.qrCode = qrCode;
+            return this;
+        }
+
+        public Builder rfidTag(String rfidTag) {
+            this.rfidTag = rfidTag;
+            return this;
+        }
+
+        public InventoryRequest build() {
+            return new InventoryRequest(itemName, itemCode, description, category, unit, quantity, minStockLevel,
+                    unitPrice, projectId, location, supplier, status, qrCode, rfidTag);
+        }
+    }
+}

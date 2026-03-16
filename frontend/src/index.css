@@ -1,0 +1,117 @@
+/* ── Construction ERP — High-Premium Aesthetic (Content-Rich & Stunning) ─────────────────── */
+
+:root {
+  /* ── Typography Scale ────────────────────────────────────────────── */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ── Spacing Grid (Modern Balance) ─────────────────────────────── */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* ── Color System: Vibrant & Deep ───────────────── */
+  --color-bg: #F9FAFB;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F3F4F6;
+  --color-surface-hover: rgba(0, 0, 0, 0.02);
+
+  --color-text-primary: #0F172A;
+  /* Deep Slate */
+  --color-text-secondary: #475569;
+  /* Mid Slate */
+  --color-text-muted: #94A3B8;
+  /* Muted Slate */
+
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-border-hover: rgba(0, 0, 0, 0.12);
+
+  /* Primary: Electric Blue & Indigo Gradient */
+  --color-primary: #2563EB;
+  --color-primary-dark: #1E40AF;
+  --color-accent: #8B5CF6;
+
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+
+  /* ── Architecture/Structure (Premium Softness) ────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Multi-layered Soft Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 30px 60px -12px rgba(0, 0, 0, 0.12);
+
+  /* ── Base Setup ──────────────────────────────────────────────────── */
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ease-apple: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-normal: 400ms;
+}
+
+[data-theme='dark'] {
+  --color-bg: #020617;
+  --color-surface: #0F172A;
+  --color-surface-soft: #1E293B;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Glassmorphism ─────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #0F172A 0%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Layout Overlays ───────────────────────────────────────────────── */
+.premium-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-normal) var(--ease-apple);
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(37, 99, 235, 0.2);
+}
